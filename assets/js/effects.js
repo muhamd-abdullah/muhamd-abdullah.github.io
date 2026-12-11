@@ -46,6 +46,18 @@
     return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
   }
 
+  // Position canvases here too, so a missing or stale stylesheet can never
+  // put them in the page flow and push the content down.
+  function pin(canvas, fixed) {
+    var st = canvas.style;
+    st.position = fixed ? 'fixed' : 'absolute';
+    st.top = '0';
+    st.left = '0';
+    st.zIndex = fixed ? '-1' : '0';
+    st.pointerEvents = 'none';
+    st.display = 'block';
+  }
+
   function setupCanvas(canvas, w, h) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr);
@@ -64,6 +76,7 @@
     var canvas = document.createElement('canvas');
     canvas.className = 'fx-network';
     canvas.setAttribute('aria-hidden', 'true');
+    pin(canvas, true);
     document.body.insertBefore(canvas, document.body.firstChild);
 
     var W, H, ctx, nodes = [];
@@ -150,6 +163,7 @@
     var canvas = document.createElement('canvas');
     canvas.className = 'fx-wave';
     canvas.setAttribute('aria-hidden', 'true');
+    pin(canvas, false);
     host.insertBefore(canvas, host.firstChild);
 
     var W, H, ctx, bars = [], visible = true;
