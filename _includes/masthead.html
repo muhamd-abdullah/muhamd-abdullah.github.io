@@ -40,7 +40,7 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
       label();
     });
-    // Follow system changes unless the visitor picked a theme themselves.
+    /* Follow system changes unless the visitor picked a theme themselves. */
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
       var onChange = function (e) {
