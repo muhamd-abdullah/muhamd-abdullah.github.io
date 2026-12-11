@@ -1,0 +1,440 @@
+/* ==========================================================================
+   THEME: clean modern look with light / dark modes
+   Colours live in CSS variables; html[data-theme="dark"] swaps them.
+   The data-theme attribute is set in _includes/head.html (before paint)
+   and toggled by the button in _includes/masthead.html.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f7fb;
+  --surface: #ffffff;
+  --text: #2b3445;
+  --text-muted: #667085;
+  --heading: #0b1530;
+  --border: #e4e9f1;
+  --link: #0a6ed1;
+  --link-hover: #003f8a;
+  --accent-grad: linear-gradient(90deg, #000f3c, #0097ff);
+  --masthead-bg: rgba(255, 255, 255, 0.9);
+  --logo-bg: #ffffff;
+  --card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.05);
+  --card-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 10px 26px rgba(0, 80, 180, 0.12);
+  --card-border-hover: #b9d6f7;
+  --venue: #c62828;
+  --award: #1b873f;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-soft: #0f192c;
+  --surface: #121d33;
+  --text: #c9d3e3;
+  --text-muted: #8d9bb5;
+  --heading: #f2f6fc;
+  --border: #22304b;
+  --link: #5cb6ff;
+  --link-hover: #a5d8ff;
+  --accent-grad: linear-gradient(90deg, #0097ff, #36d1dc);
+  --masthead-bg: rgba(11, 18, 32, 0.9);
+  --logo-bg: #f4f7fb;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 151, 255, 0.18);
+  --card-border-hover: #2f5d93;
+  --venue: #ff7a7a;
+  --award: #4ade80;
+  color-scheme: dark;
+}
+
+/* base
+   ========================================================================== */
+
+html {
+  background-color: var(--bg);
+}
+
+/* body stays transparent so the network canvas (z-index -1) shows through */
+body {
+  background-color: transparent;
+  color: var(--text);
+}
+
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading);
+}
+
+a {
+  color: var(--link);
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--link-hover);
+  }
+}
+
+::selection {
+  background: rgba(0, 151, 255, 0.25);
+}
+
+hr {
+  border-top-color: var(--border);
+}
+
+p > code,
+a > code,
+li > code,
+figcaption > code,
+td > code {
+  background: var(--bg-soft);
+  border-color: var(--border);
+}
+
+table, th, td {
+  border-color: var(--border);
+}
+
+/* masthead & navigation
+   ========================================================================== */
+
+.masthead {
+  background: var(--masthead-bg);
+  border-bottom-color: var(--border);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+          backdrop-filter: saturate(180%) blur(8px);
+}
+
+.masthead__inner-wrap {
+  position: relative;
+}
+
+/* leave room on the right for the theme toggle */
+.masthead__menu {
+  padding-right: 3.25rem;
+}
+
+.greedy-nav {
+  background: transparent;
+
+  a {
+    color: var(--text-muted);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--link);
+    }
+  }
+
+  .visible-links li:first-child a {
+    color: var(--heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .visible-links a:before {
+    background: var(--accent-grad);
+  }
+
+  button {
+    background-color: var(--link);
+    border-radius: 6px;
+  }
+
+  .hidden-links {
+    background: var(--surface);
+    border-color: var(--border);
+
+    &:before {
+      border-color: var(--border) transparent;
+    }
+
+    &:after {
+      border-color: var(--surface) transparent;
+    }
+
+    li {
+      border-bottom-color: var(--border);
+    }
+
+    a:hover {
+      color: var(--link);
+      background: var(--bg-soft);
+    }
+  }
+}
+
+/* theme toggle button */
+.theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1em;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--heading);
+  cursor: pointer;
+  z-index: 15;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: 0 0 0 3px rgba(0, 151, 255, 0.15);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .icon-sun { display: none; }
+  .icon-moon { display: block; }
+}
+
+html[data-theme="dark"] .theme-toggle {
+  .icon-sun { display: block; }
+  .icon-moon { display: none; }
+}
+
+/* sidebar / author profile
+   ========================================================================== */
+
+.author__avatar img {
+  border: none;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #0097ff;
+}
+
+.author__name {
+  color: var(--heading);
+}
+
+.author__bio {
+  color: var(--text-muted);
+}
+
+.author__urls {
+  background: var(--surface);
+  border-color: var(--border);
+
+  &:before {
+    border-color: var(--border) transparent;
+  }
+
+  &:after {
+    border-color: var(--surface) transparent;
+  }
+
+  /* on wide screens the list sits inline in the sidebar, not in a dropdown */
+  @include breakpoint($large) {
+    background: transparent;
+    border: 0;
+  }
+
+  a {
+    color: var(--text);
+
+    &:hover {
+      color: var(--link);
+    }
+  }
+
+  /* default icon colours (GitHub, map pin) are near-black */
+  .fa-github,
+  .fa-map-marker {
+    color: var(--heading);
+  }
+}
+
+.btn--inverse {
+  color: var(--text-muted) !important;
+  border-color: var(--border) !important;
+  background-color: var(--surface);
+}
+
+/* page content
+   ========================================================================== */
+
+.page__content {
+  h2 {
+    position: relative;
+    padding-bottom: 0.45em;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+
+    &:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 56px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--accent-grad);
+    }
+  }
+
+  /* Education / Experience entries: logo + text rows become cards */
+  /* the <br> spacer after each entry (rendered as <p><br></p>) is replaced by a smaller margin */
+  > div[style*="display: flex"] + br,
+  > div[style*="display: flex"] + p:has(> br:only-child) {
+    display: none;
+  }
+
+  > div[style*="display: flex"] {
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    /* every logo sits in the same square tile; the image is fitted inside */
+    > img {
+      flex-shrink: 0;
+      width: 96px !important;   /* overrides the inline width: 100px */
+      height: 96px !important;
+      object-fit: contain;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--logo-bg);
+    }
+
+    /* the Aurigin.ai logo is already a coloured square tile */
+    > img[src*="aurigin"] {
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+    }
+  }
+
+  /* inline-coloured text from the page markup */
+  strong[style*="color: red"] {
+    color: var(--venue) !important;
+  }
+
+  strong[style*="color: green"] {
+    color: var(--award) !important;
+  }
+
+  span[style*="#808080"] {
+    color: var(--text-muted) !important;
+  }
+}
+
+/* footer
+   ========================================================================== */
+
+.page__footer {
+  background-color: var(--bg-soft);
+  border-top-color: var(--border);
+  color: var(--text-muted);
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--link);
+    }
+  }
+}
+
+.page__footer-follow .fa,
+.page__footer-follow .fas,
+.page__footer-follow .fab {
+  color: var(--text-muted);
+}
+
+/* effects (assets/js/effects.js)
+   ========================================================================== */
+
+/* network field: fixed behind everything */
+.fx-network {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* waveform: sized to the masthead by JS, behind its links */
+.fx-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* fade out behind the name (left) and the theme toggle (right) */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 240px, #000 420px, #000 calc(100% - 160px), transparent calc(100% - 70px));
+          mask-image: linear-gradient(90deg, transparent 0, transparent 240px, #000 420px, #000 calc(100% - 160px), transparent calc(100% - 70px));
+}
+
+.masthead__inner-wrap {
+  z-index: 1;
+}
+
+/* card tilt: JS drives the transform, so drop the CSS hover lift */
+html.fx-tilt .page__content > div[style*="display: flex"] {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+
+  &:hover {
+    transform: none;
+  }
+
+  /* soft light that follows the cursor */
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 151, 255, 0.10), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  &:hover:after {
+    opacity: 1;
+  }
+}
+
+/* motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .page__content > div[style*="display: flex"],
+  .theme-toggle {
+    transition: none;
+  }
+
+  .page__content > div[style*="display: flex"]:hover {
+    transform: none;
+  }
+}

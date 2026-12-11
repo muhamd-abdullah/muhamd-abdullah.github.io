@@ -3,11 +3,14 @@ permalink: /
 title: "Muhammad Abdullah"
 excerpt: "About me"
 author_profile: true
+hide_title: true  # name is already in the masthead and sidebar
 redirect_from: 
   - /about/
   - /about.html
 ---
 
+
+## About me
 
 I work on audio data and ML at [Aurigin.ai](https://aurigin.ai/) in Zurich, building efficient data pipelines and systems that turn large amounts of real-world audio into high-quality training datasets for real-time voice deepfake detection. Before that, I completed my Ph.D. in Computer Science at [EPFL](https://www.epfl.ch/en/), supervised by [Prof. Katerina Argyraki](https://people.epfl.ch/katerina.argyraki), and my M.S. in Computer Science at [LUMS](https://lums.edu.pk/), under the guidance of [Prof. Ihsan Qazi](https://www.ihsanqazi.com/).  
 
@@ -22,7 +25,7 @@ My Ph.D. research sat at the intersection of networking and data science: using 
     <strong>EPFL (École polytechnique fédérale de Lausanne)</strong>, Switzerland<br>
     Ph.D. in Computer Science <span style="color:#808080;">(2021-2026)</span> <br>
     Advisor: Katerina Argyraki<br>
-    Thesis: <i>"CDN Edge Caching as Implicit Differentiation"</i>
+    Thesis: <i>"Edge Caching as Differentiation"</i>
   </span>
 </div>
 
@@ -57,7 +60,7 @@ My Ph.D. research sat at the intersection of networking and data science: using 
   <img src="./../images/logo-aurigin.svg" alt="Logo" style="width: 100px; height: auto;">
   <span style="margin-left: 35px;">
     <strong>Aurigin.ai</strong> <span style="color:#808080;">(Nov 2026 - Present)</span> <br>
-    Engineer, Speech & Audio<br>
+    Engineer, Data & ML<br>
     Zurich, Switzerland<br>
   </span>
 </div>
@@ -67,9 +70,9 @@ My Ph.D. research sat at the intersection of networking and data science: using 
 <div style="display: flex; align-items: center;">
   <img src="./../images/google2.png" alt="Logo" style="width: 100px; height: auto;">
   <span style="margin-left: 35px;">
-    <strong>M-Lab (led by Google)</strong> <span style="color:#808080;">(Jan 2022 - May 2022)</span> <br>
-    Student Researcher <br>
-    Advisors: Phillipa Gill (Google), David Choffnes (Northeastern)<br>
+    <strong>Google (M-Lab)</strong> <span style="color:#808080;">(Jan 2022 - May 2022)</span> <br>
+    Research Fellow <br>
+    Advisor: Phillipa Gill (Research Scientist at Google)<br>
   </span>
 </div>
 
