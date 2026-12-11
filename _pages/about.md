@@ -9,11 +9,9 @@ redirect_from:
 ---
 
 
-I'm a 5th-year Ph.D. student in Computer Science at the [Network Architecture Lab (NAL)](https://www.epfl.ch/labs/nal/), [EPFL](https://www.epfl.ch/en/), supervised by [Prof. Katerina Argyraki](https://people.epfl.ch/katerina.argyraki). Prior to this, I completed my M.S. in Computer Science at [LUMS](https://lums.edu.pk/), where I was part of the [Network and Systems Group](https://nsg.lums.edu.pk/), working under the guidance of [Prof. Ihsan Qazi](https://www.ihsanqazi.com/).  
+I work on audio data and ML at [Aurigin.ai](https://aurigin.ai/) in Zurich, building efficient data pipelines and systems that turn large amounts of real-world audio into high-quality training datasets for real-time voice deepfake detection. Before that, I completed my Ph.D. in Computer Science at [EPFL](https://www.epfl.ch/en/), supervised by [Prof. Katerina Argyraki](https://people.epfl.ch/katerina.argyraki), and my M.S. in Computer Science at [LUMS](https://lums.edu.pk/), under the guidance of [Prof. Ihsan Qazi](https://www.ihsanqazi.com/).  
 
-My research interests span Internet measurement, network analytics, Content Delivery Networks (CDNs), adaptive video streaming, causal inference, and applied ML. Broadly, my work operates at the intersection of networking and data science, with the overarching goal of making the Internet fairer and more transparent.
-
-Currently, my research empirically analyzes disparities in user QoE arising from CDN edge caching, focusing on services such as video streaming and social media deployed on large public clouds. If you have aligned interests, please feel free to reach out via email.
+My Ph.D. research sat at the intersection of networking and data science: using Internet measurement and applied ML, I studied how CDN edge caching creates disparities in user QoE for services such as video streaming and social media deployed on large public clouds.
 
 <br>
 
@@ -22,7 +20,7 @@ Currently, my research empirically analyzes disparities in user QoE arising from
   <img src="./../images/logo-epfl.png" alt="Logo" style="width: 100px; height: auto;">
   <span style="margin-left: 35px;">
     <strong>EPFL (École polytechnique fédérale de Lausanne)</strong>, Switzerland<br>
-    Ph.D. in Computer Science <span style="color:#808080;">(2021-Present)</span> <br>
+    Ph.D. in Computer Science <span style="color:#808080;">(2021-2026)</span> <br>
     Advisor: Katerina Argyraki<br>
     Thesis: <i>"CDN Edge Caching as Implicit Differentiation"</i>
   </span>
@@ -55,6 +53,17 @@ Currently, my research empirically analyzes disparities in user QoE arising from
 <br>
 
 ## Experience
+<div style="display: flex; align-items: center;">
+  <img src="./../images/logo-aurigin.svg" alt="Logo" style="width: 100px; height: auto;">
+  <span style="margin-left: 35px;">
+    <strong>Aurigin.ai</strong> <span style="color:#808080;">(Nov 2026 - Present)</span> <br>
+    Engineer, Speech & Audio<br>
+    Zurich, Switzerland<br>
+  </span>
+</div>
+
+<br>
+
 <div style="display: flex; align-items: center;">
   <img src="./../images/google2.png" alt="Logo" style="width: 100px; height: auto;">
   <span style="margin-left: 35px;">
