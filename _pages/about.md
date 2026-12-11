@@ -14,7 +14,7 @@ redirect_from:
 
 I work on audio data and ML at [Aurigin.ai](https://aurigin.ai/) in Zurich, building efficient data pipelines and systems that turn large amounts of real-world audio into high-quality training datasets for real-time voice deepfake detection. Before that, I completed my Ph.D. in Computer Science at [EPFL](https://www.epfl.ch/en/), supervised by [Prof. Katerina Argyraki](https://people.epfl.ch/katerina.argyraki), and my M.S. in Computer Science at [LUMS](https://lums.edu.pk/), under the guidance of [Prof. Ihsan Qazi](https://www.ihsanqazi.com/).  
 
-My Ph.D. research sat at the intersection of networking and data science: using Internet measurement and applied ML, I studied how CDN edge caching creates disparities in user QoE for services such as video streaming and social media deployed on large public clouds.
+My Ph.D. research sat at the intersection of systems and data science: using Internet measurement and applied ML, I studied how CDN edge caching creates disparities in user QoE for services such as video streaming and social media deployed on large public clouds.
 
 <br>
 
